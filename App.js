@@ -1,76 +1,66 @@
-import React, { useState } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  StyleSheet,
-  Image,
-} from "react-native";
-import { StatusBar } from "expo-status-bar";
+import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { Ionicons, MaterialIcons } from '@expo/vector-icons';
+import { useState } from 'react';
 
 export default function App() {
-  const [email, setEmail] = useState("");
-  const [senha, setSenha] = useState("");
+  const [email, setEmail] = useState('');
+  const [senha, setSenha] = useState('');
+  const [mostrarSenha, setMostrarSenha] = useState(false);
 
   return (
     <View style={styles.container}>
-      <StatusBar style="dark" />
-
-      {/* Ícone */}
-      <View style={styles.iconContainer}>
-        <Text style={styles.icon}>🎓</Text>
+      
+      <View style={styles.logoContainer}>
+        <Ionicons name="school" size={36} color="#7A1CF0" />
       </View>
 
-      {/* Título */}
       <Text style={styles.title}>Bem-vindo de volta</Text>
       <Text style={styles.subtitle}>Acesse sua conta do SENAI</Text>
 
-      {/* Email */}
       <Text style={styles.label}>E-mail</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="seu@email.com"
-        value={email}
-        onChangeText={setEmail}
-        keyboardType="email-address"
-      />
+      <View style={styles.inputContainer}>
+        <MaterialIcons name="email" size={20} color="#9CA3AF" />
+        <TextInput
+          style={styles.input}
+          placeholder="seu@email.com"
+          keyboardType="email-address"
+          autoCapitalize="none"
+          value={email}
+          onChangeText={setEmail}
+        />
+      </View>
 
-      {/* Senha */}
       <Text style={styles.label}>Senha</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="********"
-        value={senha}
-        onChangeText={setSenha}
-        secureTextEntry
-      />
+      <View style={styles.inputContainer}>
+        <MaterialIcons name="lock" size={20} color="#9CA3AF" />
+        <TextInput
+          style={styles.input}
+          placeholder="********"
+          secureTextEntry={!mostrarSenha}
+          value={senha}
+          onChangeText={setSenha}
+        />
+        <TouchableOpacity onPress={() => setMostrarSenha(!mostrarSenha)}>
+          <Ionicons
+            name={mostrarSenha ? 'eye-off' : 'eye'}
+            size={20}
+            color="#9CA3AF"
+          />
+        </TouchableOpacity>
+      </View>
 
-      {/* Esqueci a senha */}
       <TouchableOpacity>
         <Text style={styles.forgot}>Esqueci minha senha</Text>
       </TouchableOpacity>
 
-      {/* Botão */}
       <TouchableOpacity style={styles.button}>
         <Text style={styles.buttonText}>Entrar →</Text>
       </TouchableOpacity>
 
-      {/* Divider */}
-      <Text style={styles.or}>Ou entre com</Text>
-
-      {/* Login social (placeholders) */}
-      <View style={styles.socialContainer}>
-        <View style={styles.social} />
-        <View style={styles.social} />
-        <View style={styles.social} />
-      </View>
-
-      {/* Cadastro */}
-      <Text style={styles.footer}>
-        Não tem uma conta?{" "}
-        <Text style={styles.register}>Cadastre-se</Text>
+      <Text style={styles.footerText}>
+        Não tem uma conta? <Text style={styles.link}>Cadastre-se</Text>
       </Text>
+
     </View>
   );
 }
@@ -78,86 +68,78 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F7F7F7",
-    paddingHorizontal: 24,
-    justifyContent: "center",
+    backgroundColor: '#F7F7F7',
+    padding: 24,
+    justifyContent: 'center',
   },
-  iconContainer: {
-    alignSelf: "center",
-    backgroundColor: "#EEE7FF",
-    padding: 20,
-    borderRadius: 20,
-    marginBottom: 20,
-  },
-  icon: {
-    fontSize: 32,
+  logoContainer: {
+    width: 72,
+    height: 72,
+    borderRadius: 16,
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    marginBottom: 24,
+    elevation: 5,
   },
   title: {
     fontSize: 26,
-    fontWeight: "bold",
-    textAlign: "center",
-    color: "#111",
+    fontWeight: 'bold',
+    color: '#111827',
   },
   subtitle: {
-    textAlign: "center",
-    color: "#666",
-    marginBottom: 30,
+    fontSize: 16,
+    color: '#6B7280',
+    marginBottom: 32,
   },
   label: {
+    fontSize: 14,
+    color: '#374151',
     marginBottom: 6,
-    color: "#333",
-    fontWeight: "500",
+    marginTop: 12,
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    height: 52,
+    elevation: 2,
   },
   input: {
-    backgroundColor: "#FFF",
-    borderRadius: 12,
-    padding: 14,
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: "#E0E0E0",
+    flex: 1,
+    marginLeft: 8,
+    fontSize: 16,
   },
   forgot: {
-    color: "#7A2CF3",
-    textAlign: "right",
+    color: '#7A1CF0',
+    textAlign: 'right',
+    marginTop: 10,
     marginBottom: 24,
+    fontWeight: '500',
   },
   button: {
-    backgroundColor: "#7A2CF3",
-    padding: 16,
-    borderRadius: 14,
-    alignItems: "center",
-    marginBottom: 24,
+    backgroundColor: '#7A1CF0',
+    height: 54,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 4,
   },
   buttonText: {
-    color: "#FFF",
-    fontSize: 16,
-    fontWeight: "bold",
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: 'bold',
   },
-  or: {
-    textAlign: "center",
-    color: "#999",
-    marginBottom: 16,
+  footerText: {
+    textAlign: 'center',
+    marginTop: 32,
+    color: '#6B7280',
   },
-  socialContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    gap: 16,
-    marginBottom: 24,
-  },
-  social: {
-    width: 50,
-    height: 50,
-    backgroundColor: "#FFF",
-    borderRadius: 25,
-    borderWidth: 1,
-    borderColor: "#E0E0E0",
-  },
-  footer: {
-    textAlign: "center",
-    color: "#666",
-  },
-  register: {
-    color: "#7A2CF3",
-    fontWeight: "bold",
+  link: {
+    color: '#7A1CF0',
+    fontWeight: 'bold',
   },
 });

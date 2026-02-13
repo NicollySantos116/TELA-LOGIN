@@ -1,4 +1,4 @@
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet ,Image, Button, } from 'react-native';
 import { Ionicons, MaterialIcons } from '@expo/vector-icons';
 import { useState } from 'react';
 
@@ -56,6 +56,25 @@ export default function App() {
       <TouchableOpacity style={styles.button}>
         <Text style={styles.buttonText}>Entrar →</Text>
       </TouchableOpacity>
+      
+       <View style={styles.secaoEntreCom}>
+          <Text style={styles.textoCinza}>Ou entre com</Text>
+        </View>
+
+        <View style={styles.secaoPlataformas}>
+          <Image
+            source={require("./assets/github.png")}
+            style={styles.github}
+          />
+          <Image
+            source={require("./assets/google.png")}
+            style={styles.google}
+          />
+          <Image
+            source={require("./assets/insta.png")}
+            style={styles.insta}
+          />
+        </View>
 
       <Text style={styles.footerText}>
         Não tem uma conta? <Text style={styles.link}>Cadastre-se</Text>
@@ -138,8 +157,40 @@ const styles = StyleSheet.create({
     marginTop: 32,
     color: '#6B7280',
   },
+    secaoEntreCom: {
+    marginVertical: 15,
+    alignItems: 'center',
+  },
+  textoCinza: {
+    color: '#808080',
+    fontWeight: '600',
+  },
+  secaoPlataformas: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginVertical: 10,
+    gap: 40,
+  },
+
   link: {
     color: '#7A1CF0',
     fontWeight: 'bold',
+  },
+    github: {
+    width: 40,
+    height: 40,
+    resizeMode: 'contain',
+  },
+
+  google: {
+    width: 40,
+    height: 40,
+    resizeMode: 'contain',
+  },
+
+  insta: {
+    width: 40,
+    height: 40,
+    resizeMode: 'contain',
   },
 });

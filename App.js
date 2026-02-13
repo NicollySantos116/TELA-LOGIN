@@ -1,6 +1,13 @@
-import { View, Text, TextInput, TouchableOpacity, StyleSheet ,Image, Button, } from 'react-native';
-import { Ionicons, MaterialIcons } from '@expo/vector-icons';
-import { useState } from 'react';
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  Pressable,
+} from 'react-native';
+import { Ionicons, MaterialIcons, FontAwesome } from '@expo/vector-icons';
 
 export default function App() {
   const [email, setEmail] = useState('');
@@ -9,7 +16,6 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      
       <View style={styles.logoContainer}>
         <Ionicons name="school" size={36} color="#7A1CF0" />
       </View>
@@ -53,29 +59,44 @@ export default function App() {
         <Text style={styles.forgot}>Esqueci minha senha</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.button}>
+      <Pressable
+        style={({ pressed }) => [
+          styles.button,
+          { opacity: pressed ? 0.8 : 1 },
+        ]}
+      >
         <Text style={styles.buttonText}>Entrar →</Text>
-      </TouchableOpacity>
-      
-       <View style={styles.secaoEntreCom}>
-          <Text style={styles.textoCinza}>Ou entre com</Text>
-        </View>
+      </Pressable>
 
-        <View style={styles.secaoPlataformas}>
-          <Image
-            source={require("./assets/github.png")}
-            style={styles.github}
-          />
-          <Image
-            source={require("./assets/google.png")}
-            style={styles.google}
-          />
-          <Image
-            source={require("./assets/insta.png")}
-            style={styles.insta}
-          />
-        </View>
+      <View style={styles.secaoEntreCom}>
+        <Text style={styles.textoCinza}>Ou entre com</Text>
+      </View>
+      <View style={styles.secaoPlataformas}>
 
+        <TouchableOpacity
+          activeOpacity={0.7}
+          style={[styles.socialButton, { backgroundColor: '#1877F2' }]}
+        >
+          <FontAwesome name="facebook" size={22} color="#FFF" />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          activeOpacity={0.7}
+          style={[styles.socialButton, { backgroundColor: '#E4405F' }]}
+        >
+          <FontAwesome name="instagram" size={22} color="#FFF" />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          activeOpacity={0.7}
+          style={[styles.socialButton, { backgroundColor: '#000' }]}
+        >
+          <FontAwesome name="github" size={22} color="#FFF" />
+        </TouchableOpacity>
+
+      </View>
+
+      {/* Footer */}
       <Text style={styles.footerText}>
         Não tem uma conta? <Text style={styles.link}>Cadastre-se</Text>
       </Text>
@@ -91,6 +112,7 @@ const styles = StyleSheet.create({
     padding: 24,
     justifyContent: 'center',
   },
+
   logoContainer: {
     width: 72,
     height: 72,
@@ -102,22 +124,26 @@ const styles = StyleSheet.create({
     marginBottom: 24,
     elevation: 5,
   },
+
   title: {
     fontSize: 26,
     fontWeight: 'bold',
     color: '#111827',
   },
+
   subtitle: {
     fontSize: 16,
     color: '#6B7280',
     marginBottom: 32,
   },
+
   label: {
     fontSize: 14,
     color: '#374151',
     marginBottom: 6,
     marginTop: 12,
   },
+
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -127,11 +153,13 @@ const styles = StyleSheet.create({
     height: 52,
     elevation: 2,
   },
+
   input: {
     flex: 1,
     marginLeft: 8,
     fontSize: 16,
   },
+
   forgot: {
     color: '#7A1CF0',
     textAlign: 'right',
@@ -139,6 +167,7 @@ const styles = StyleSheet.create({
     marginBottom: 24,
     fontWeight: '500',
   },
+
   button: {
     backgroundColor: '#7A1CF0',
     height: 54,
@@ -147,50 +176,47 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     elevation: 4,
   },
+
   buttonText: {
     color: '#FFFFFF',
     fontSize: 18,
     fontWeight: 'bold',
   },
+
+  secaoEntreCom: {
+    marginVertical: 15,
+    alignItems: 'center',
+  },
+
+  textoCinza: {
+    color: '#808080',
+    fontWeight: '600',
+  },
+
+  secaoPlataformas: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginVertical: 10,
+    gap: 25,
+  },
+
+  socialButton: {
+    width: 55,
+    height: 55,
+    borderRadius: 14,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 4,
+  },
+
   footerText: {
     textAlign: 'center',
     marginTop: 32,
     color: '#6B7280',
   },
-    secaoEntreCom: {
-    marginVertical: 15,
-    alignItems: 'center',
-  },
-  textoCinza: {
-    color: '#808080',
-    fontWeight: '600',
-  },
-  secaoPlataformas: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    marginVertical: 10,
-    gap: 40,
-  },
 
   link: {
     color: '#7A1CF0',
     fontWeight: 'bold',
-  },
-    github: {
-    width: 40,
-    height: 40,
-    resizeMode: 'contain',
-  },
-
-  google: {
-    width: 40,
-    height: 40,
-    resizeMode: 'contain',
-  },
-
-  insta: {
-    width: 40,
-    height: 40,
-    resizeMode: 'contain',
   },
 });

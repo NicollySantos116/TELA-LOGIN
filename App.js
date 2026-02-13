@@ -96,7 +96,6 @@ export default function App() {
 
       </View>
 
-      {/* Footer */}
       <Text style={styles.footerText}>
         Não tem uma conta? <Text style={styles.link}>Cadastre-se</Text>
       </Text>
